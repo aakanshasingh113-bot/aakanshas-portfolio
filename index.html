@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aakansha Singh Portfolio</title>
+<meta name="description" content="Aakansha Singh is a product designer who makes complex products simple to use.">
+<meta property="og:title" content="Aakansha Singh · Product Designer">
+<meta property="og:description" content="Product designer. Complex products, made simple to use.">
+<meta name="theme-color" content="#F4F2EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23D9482F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<noscript><style>.intro{display:none}.desk .land{animation:none;opacity:1}</style></noscript>
+</head>
+<body class="intro-on">
+
+<!-- ================= INTRO =================
+     "Too much going on": the screen fills with the clutter of a noisy
+     product (popups, banners, badges). Swipe through it to clear it, or
+     watch a cursor tidy up. About 6 seconds, then the desk drops in. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="ibits" id="ibits"></div>
+  <div class="ihint" id="ihint"><b>Too much going on.</b><span>swipe to clean it up · <em id="icount">0</em> things left</span></div>
+  <svg class="ibot" id="ibot" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z"/></svg>
+  <p class="idone" id="idone">Better.</p>
+  <button class="skip" id="skipBtn" type="button">Skip intro →</button>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="mono-mark" href="#top" aria-label="Aakansha Singh, back to the desk">AS</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work" data-sec="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><span>Work</span></a>
+    <a href="#about" data-sec="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2a4.2 4.2 0 0 0 6.4 0M9.5 10h.01M14.5 10h.01"/></svg><span>About</span></a>
+    <a href="#experiments" data-sec="experiments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>AI experiments</span></a>
+    <span class="rwrap"><a class="rlink" href="assets/Aakansha-Singh-Resume.pdf" download="Aakansha-Singh-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v11A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h6"/></svg><span>Resume</span></a></span>
+    <span class="uline" aria-hidden="true"></span><span class="pen" aria-hidden="true"></span>
+  </nav>
+  <button class="sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    <span class="snd-tip" aria-hidden="true"></span>
+  </button>
+</header>
+
+<!-- ================= HERO: THE DESK ================= -->
+<section class="desk" id="top" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <canvas id="draw" aria-hidden="true"></canvas>
+
+    <div class="center">
+      <h1 class="name" id="deskName">Aakansha Singh</h1>
+      <svg class="swash" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C80 6, 160 20, 230 12 S350 4, 396 10"/></svg>
+      <p class="tagline">Designing with purpose, questioning with curiosity and experimenting with AI</p>
+      <p class="role">3 years in · <span class="open"><i></i>open to roles</span></p>
+      <p class="lede">Three years of finding where people give up,<br>and making that part simple.</p>
+    </div>
+
+    <div class="props" id="props">
+
+      <!-- ID badge on a lanyard -->
+      <button class="prop" id="pBadge" data-k="badge" style="--i:0" type="button" aria-label="ID badge. Click to flip it">
+        <span class="tag">flip my badge</span>
+        <span class="land"><span class="art badge">
+          <span class="strap"><span>PRODUCT · DESIGN · PRODUCT · DESIGN ·</span></span>
+          <span class="clip"></span>
+          <span class="card" id="badgeCard">
+            <span class="face front">
+              <span class="dev">Product<br>Designer</span>
+              <span class="avatar has-photo"><img src="assets/me.webp" alt="Aakansha"></span>
+              <span class="bc" aria-hidden="true"></span>
+            </span>
+            <span class="face back">
+              <b>Hello there!</b>
+              <span>Product designer who starts where people give up.</span>
+              <span class="open"><i></i>Open to roles</span>
+            </span>
+          </span>
+        </span></span>
+      </button>
+
+      <!-- Coffee, top-down -->
+      <button class="prop" id="pCoffee" data-k="coffee" style="--i:1" type="button" aria-label="Coffee. Take a sip">
+        <span class="tag" id="coffeeTag">take a sip</span>
+        <span class="land"><span class="art"><svg viewBox="0 0 140 130">
+          <defs><radialGradient id="crema" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#B07A4A"/><stop offset=".7" stop-color="#7A4A2A"/><stop offset="1" stop-color="#5A321A"/></radialGradient></defs>
+          <ellipse cx="66" cy="72" rx="60" ry="56" fill="#000" opacity=".06"/>
+          <ellipse cx="66" cy="68" rx="60" ry="58" fill="#FFFFFF" stroke="#E3DFD6" stroke-width="2"/>
+          <ellipse cx="66" cy="68" rx="46" ry="44" fill="#F1EEE7"/>
+          <g class="spoon"><path d="M20 112l26-24" stroke="#C9C3B6" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="84" rx="7" ry="5" transform="rotate(-42 50 84)" fill="#D8D3C7"/></g>
+          <path d="M108 52c22-6 30 24 6 28" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+          <path d="M108 52c22-6 30 24 6 28" fill="none" stroke="#E3DFD6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          <circle cx="66" cy="66" r="38" fill="#FFFFFF" stroke="#E3DFD6" stroke-width="2"/>
+          <circle cx="66" cy="66" r="31" fill="none" stroke="#8B5A35" stroke-width="1.5" opacity=".35"/>
+          <circle id="coffeeLevel" cx="66" cy="66" r="31" fill="url(#crema)"/>
+          <g id="latte">
+            <g class="la on"><path d="M66 82c-14-9-20-16-20-23a8 8 0 0 1 20-4 8 8 0 0 1 20 4c0 7-6 14-20 23z" fill="#EEDCC0"/><path d="M66 74c-7-5-10-9-10-12" stroke="#7A4A2A" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/></g>
+            <g class="la"><ellipse cx="66" cy="52" rx="11" ry="8" fill="#EEDCC0"/><path d="M50 66c4-6 28-6 32 0-6 4-26 4-32 0z" fill="#EEDCC0"/><path d="M47 78c5-7 33-7 38 0-7 5-31 5-38 0z" fill="#EEDCC0"/><path d="M66 58v30" stroke="#EEDCC0" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="la"><circle cx="66" cy="66" r="18" fill="#EEDCC0"/><circle cx="59" cy="62" r="2.6" fill="#7A4A2A"/><circle cx="73" cy="62" r="2.6" fill="#7A4A2A"/><path d="M58 70c4 5 12 5 16 0" stroke="#7A4A2A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+            <g class="la"><path d="M66 46l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#EEDCC0"/></g>
+          </g>
+          <g id="pour" opacity="0"><path d="M66 -30V66" stroke="#EEDCC0" stroke-width="5" stroke-linecap="round"/></g>
+        </svg></span></span>
+      </button>
+
+      <!-- Sticky notes -->
+      <button class="prop" id="pNotes" data-k="notes" style="--i:2" type="button" aria-label="Sticky notes of user quotes. Peel one off">
+        <span class="tag">peel one off</span>
+        <span class="land"><span class="art"><svg viewBox="0 0 150 150">
+          <defs><linearGradient id="nG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE98C"/><stop offset="1" stop-color="#F9D865"/></linearGradient>
+          <linearGradient id="nC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9C443"/><stop offset="1" stop-color="#FFF3B8"/></linearGradient></defs>
+          <rect x="22" y="20" width="114" height="114" rx="2" fill="#F6A9A0" transform="rotate(7 79 77)"/>
+          <rect x="16" y="18" width="114" height="114" rx="2" fill="#E9C84E" transform="rotate(-3 73 75)"/>
+          <path d="M12 12h116v92l-26 26H12z" fill="url(#nG)"/>
+          <path d="M12 12h116v13H12z" fill="#000" opacity=".05"/>
+          <path d="M102 130l26-26c-8 2-20 4-24 8s-2 12-2 18z" fill="url(#nC)"/>
+          <path d="M102 130c0-6-2-14 2-18" stroke="#C9A62A" stroke-width="1" fill="none" opacity=".6"/>
+          <rect x="48" y="2" width="46" height="16" rx="1" fill="#BFD8C9" opacity=".85" transform="rotate(-4 71 10)"/>
+          <text x="22" y="56" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#D9482F">“</text>
+          <text x="24" y="76" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#4A3C05">what users</text>
+          <text x="24" y="98" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#4A3C05">actually said</text>
+          <path d="M24 108c18-4 40 3 62-2" stroke="#D9482F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/>
+        </svg></span></span>
+      </button>
+
+      <!-- Receipt of skills -->
+      <button class="prop" id="pReceipt" data-k="receipt" style="--i:3" type="button" aria-label="Receipt of skills. Print another line">
+        <span class="tag" id="receiptTag">print more</span>
+        <span class="land"><span class="art receipt">
+          <b>DESIGN SUPPLY CO.</b>
+          <small>Shop 7, Fine Print Lane, Mumbai</small>
+          <small class="rc-meta"><span>19/11/26</span><span>15:42</span><span>#0247</span></small>
+          <hr>
+          <ul id="receiptLines">
+            <li><span>1 QUESTIONS ASKED</span><span>∞</span></li>
+            <li><span>1 FLOWS SIMPLIFIED</span><span>✓</span></li>
+            <li><span>1 PIXELS NUDGED</span><span>✓</span></li>
+          </ul>
+          <hr>
+          <li class="total"><span>TOTAL</span><span>CLARITY</span></li>
+          <i class="rc-bar"></i>
+          <small>THANK YOU · COME AGAIN</small>
+        </span></span>
+      </button>
+
+      <!-- Cassette -->
+      <button class="prop" id="pTape" data-k="tape" style="--i:5" type="button" aria-label="Cassette. Press play" aria-pressed="false">
+        <span class="tag" id="tapeTag">press play</span>
+        <span class="land"><span class="art"><svg viewBox="0 0 200 128">
+          <defs>
+            <linearGradient id="tpBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCC4"/><stop offset="1" stop-color="#D6C4A4"/></linearGradient>
+            <linearGradient id="tpWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3631"/><stop offset="1" stop-color="#2A2622"/></linearGradient>
+          </defs>
+          <rect x="3" y="3" width="194" height="122" rx="9" fill="url(#tpBody)" stroke="#BFAE8E" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="2.6" fill="#A8977A"/><circle cx="188" cy="12" r="2.6" fill="#A8977A"/><circle cx="12" cy="116" r="2.6" fill="#A8977A"/><circle cx="188" cy="116" r="2.6" fill="#A8977A"/>
+          <rect x="20" y="13" width="160" height="78" rx="6" fill="#FFFBF2"/>
+          <rect x="20" y="13" width="160" height="5" rx="2" fill="#D9482F"/><rect x="20" y="20" width="160" height="2.5" fill="#F2B544"/><rect x="20" y="24.5" width="160" height="2" fill="#5E9C4F"/>
+          <text x="30" y="40" font-family="Caveat, cursive" font-size="15" font-weight="700" fill="#2A2927">deep work mix</text>
+          <text x="152" y="40" font-family="Caveat, cursive" font-size="13" font-weight="700" fill="#D9482F">A</text>
+          <rect x="44" y="47" width="112" height="34" rx="17" fill="url(#tpWin)"/>
+          <path d="M70 74 Q100 82 130 74" fill="none" stroke="#5C3A22" stroke-width="2"/>
+          <circle class="spool l" cx="70" cy="64" r="15" fill="#5C3A22"/>
+          <circle class="spool r" cx="130" cy="64" r="9" fill="#5C3A22"/>
+          <g class="reel"><circle cx="70" cy="64" r="7.5" fill="#FFFBF2"/><path d="M70 57.5v3M70 67.5v3M63.5 64h3M73.5 64h3" stroke="#3B3631" stroke-width="2.2" stroke-linecap="round"/></g>
+          <g class="reel"><circle cx="130" cy="64" r="7.5" fill="#FFFBF2"/><path d="M130 57.5v3M130 67.5v3M123.5 64h3M133.5 64h3" stroke="#3B3631" stroke-width="2.2" stroke-linecap="round"/></g>
+          <path d="M46 125 L56 100 H144 L154 125" fill="#CBB794" stroke="#BFAE8E" stroke-width="1.2"/>
+          <circle cx="78" cy="113" r="3.6" fill="#8E7D61"/><circle cx="122" cy="113" r="3.6" fill="#8E7D61"/>
+          <rect x="94" y="108" width="12" height="7" rx="2" fill="#8E7D61"/>
+        </svg><span class="tp-btn" aria-hidden="true"><span class="tp-play"></span><span class="tp-label">play me</span></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      </button>
+
+      <!-- Work folder -->
+      <button class="prop" id="pFolder" data-k="folder" style="--i:6" type="button" aria-label="Folder of the tools I use. Open it">
+        <span class="tag" id="folderTag">open my toolkit</span>
+        <span class="land"><span class="art folder" id="folder">
+          <span class="fback"></span>
+          <span class="fcard c1 logo"><img src="assets/tools/figma.svg" alt="Figma"></span>
+          <span class="fcard c2 logo"><img src="assets/tools/chatgpt.png" alt="ChatGPT"></span>
+          <span class="fcard c3 logo"><img src="assets/tools/claude.png" alt="Claude"></span>
+          <span class="fcard c4 logo sketch"><svg viewBox="6 6 48 50" role="img" aria-label="Sketchbook"><rect x="10" y="8" width="42" height="46" rx="3" fill="#C99A63"/><rect x="13" y="11" width="36" height="40" rx="2" fill="#FFFBF2"/><path d="M19 38c4-9 8-13 12-8s7 3 11-6" fill="none" stroke="#D9482F" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="20" r="4" fill="none" stroke="#2A2927" stroke-width="1.8"/><g fill="none" stroke="#6B6A66" stroke-width="1.6"><path d="M8 13h6"/><path d="M8 19h6"/><path d="M8 25h6"/><path d="M8 31h6"/><path d="M8 37h6"/><path d="M8 43h6"/><path d="M8 49h6"/></g></svg></span>
+          <span class="ffront"><span>MY TOOLS</span></span>
+        </span></span>
+      </button>
+
+      <!-- Plant -->
+      <button class="prop" id="pPlant" data-k="plant" style="--i:7" type="button" aria-label="Plant. Water it">
+        <span class="tag">water it</span>
+        <span class="land"><span class="art"><span class="plant-photo pp-wrap"><img class="pp-top" src="assets/plant.png" alt="" draggable="false"><img class="pp-glass" src="assets/plant.png" alt="My lucky bamboo in a dot-painted glass" draggable="false"></span><svg class="plant-fx" viewBox="0 0 124 170">
+          <g class="can"><path d="M78 6h26l4 22H74z" fill="#7FB5C9"/><path d="M74 14l-16-6" stroke="#7FB5C9" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="7" r="4" fill="#6AA3B8"/><path d="M104 10c10 0 10 14 2 16" fill="none" stroke="#6AA3B8" stroke-width="3"/></g>
+          <g class="leaves"><path class="leaf on" d=""/><path class="leaf on" d=""/><path class="leaf" d=""/><path class="leaf" d=""/><path class="leaf" d=""/>
+            <g class="bloom" fill="#F5C33B"><path d="M14 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M108 50l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/><path d="M92 14l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/></g></g>
+          <text id="potVer" opacity="0">v2</text>
+        </svg><span class="ver" id="ver" hidden>v2</span></span></span>
+      </button>
+
+      <!-- about.md window -->
+      <button class="prop" id="pWindow" data-k="window" style="--i:8" type="button" aria-label="About file. Click for the next page">
+        <span class="tag">next page</span>
+        <span class="land"><span class="art win">
+          <span class="bar"><i></i><i></i><i></i><span>about.md</span></span>
+          <span class="body" id="winBody"><span class="k"># how I work
+</span><span>1. find where users get stuck
+</span><span>2. ask why, then ask again
+</span><span>3. sketch, test, simplify
+</span><span class="c">// click for more</span></span>
+        </span></span>
+      </button>
+
+      <!-- Magic 8-ball: shake it for a design answer (answers live in desk.js) -->
+      <button class="prop" id="pPost" data-k="post" style="--i:9" type="button" aria-label="Magic 8-ball. Shake it for a design answer">
+        <span class="tag" id="ballTag" hidden></span>
+        <span class="land"><span class="art ball8" id="ball">
+          <span class="b8-shine"></span>
+          <span class="b8-win"><span class="b8-eight">8</span><span class="b8-ans" id="ballAns" aria-live="polite"></span></span>
+        </span></span>
+      </button>
+
+      <!-- Pencil -->
+      <button class="prop" id="pPencil" data-k="pencil" style="--i:10" type="button" aria-label="Pencil. Open the sketchbook">
+        <span class="tag">doodle with me</span>
+        <span class="land"><span class="art"><svg viewBox="0 0 200 28">
+          <rect x="22" y="4" width="146" height="20" fill="#F5C33B"/><rect x="22" y="4" width="146" height="7" fill="#F9D867"/>
+          <rect x="168" y="4" width="10" height="20" fill="#B9B4AD"/><rect x="178" y="4" width="16" height="20" rx="4" fill="#E58C7A"/>
+          <path d="M22 4L2 14l20 10z" fill="#F0D2A8"/><path d="M8 11L2 14l6 3z" fill="#2A2927"/>
+        </svg></span></span>
+      </button>
+    </div>
+
+    <div class="counter" aria-live="polite"><span id="countTxt">play with the desk · 0/10</span><span class="pips" id="pips" aria-hidden="true"></span></div>
+    <button class="replay" id="replayBtn" type="button">↺ replay intro</button>
+
+    <!-- Play: the full desk. Tidy: everything is swept to the edges for a calm, focused intro. -->
+    <div class="modes" id="modes" role="group" aria-label="Desk mode">
+      <button type="button" class="tidychk" id="tidyChk" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"></span><span class="tl">clear my desk</span></button>
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-mode="play" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a2 2 0 1 1 4 0V6h3.5A1.5 1.5 0 0 1 18 7.5V11h-1.5a2 2 0 1 0 0 4H18v3.5a1.5 1.5 0 0 1-1.5 1.5H13v-1.5a2 2 0 1 0-4 0V20H5.5A1.5 1.5 0 0 1 4 18.5V15h1.5a2 2 0 1 0 0-4H4V7.5A1.5 1.5 0 0 1 5.5 6H9z"/></svg><span>Play</span></button>
+      <button type="button" data-mode="tidy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M8.5 11h7l1.5 4H7z"/><path d="M7 15l-1.5 6M10 15l-.5 6M14 15l.5 6M17 15l1.5 6"/></svg><span>Tidy up</span></button>
+    </div>
+    <div class="drawbar" id="drawbar" hidden><span>Doodle away</span><button class="ghost" id="clearBtn" type="button">Clear</button><button id="dropBtn" type="button">Put pencil down</button></div>
+  </div>
+</section>
+
+<main>
+  <!-- ================= WORK =================
+       Featured work: a list on the left (one project open at a time) and a large
+       preview on the right. Each project's colour is --c on its <li> and preview.
+       The full story for the pop-up lives in assets/js/cases.js under the key in
+       data-open-case; each opens its own page (case-<key>.html). Preview images live in assets/work/. The two "soon" items are
+       placeholders: copy a real item's markup over them when a case study is ready. -->
+  <section class="work-sec" id="work" aria-label="Work">
+    <div class="wrap wide reveal">
+            <div class="fw" id="fw">
+        <ol class="fw-list" role="tablist" aria-label="Projects">
+        <li class="fw-item on" style="--c:#E8692F">
+          <span class="fw-bar" aria-hidden="true"><i></i></span>
+          <button class="fw-head" type="button" role="tab" id="fwTab0" aria-selected="true" aria-controls="fwShot0" data-i="0"><h3>Obesity care that goes beyond weight loss</h3></button>
+          <div class="fw-body"><div>
+            <p class="fw-tags"><span>Simpler onboarding</span><span>Kinder language</span><span>Built to scale</span></p>
+            <p class="fw-desc">OHA had doctors, diagnostics and fitness trackers, but nothing tying them together. I designed Trends, a guided programme that brings them into one journey, starting with obesity care.</p>
+            <p class="fw-metrics"><span><b>6</b>Questions to a recommended plan</span><span><b>3</b>Plans: Core, Advanced, Pro</span><span><b>5</b>Modules in the full evaluation</span></p>
+            <p class="fw-actions"><a class="fw-cta" href="case-oha.html" data-open-case="oha">Read case study <span aria-hidden="true">→</span></a></p>
+          </div></div>
+        </li>
+        <li class="fw-item" style="--c:#E0566B">
+          <span class="fw-bar" aria-hidden="true"><i></i></span>
+          <button class="fw-head" type="button" role="tab" id="fwTab1" aria-selected="false" aria-controls="fwShot1" data-i="1"><h3>Interactive Holographic Experience at COMEX 2025</h3></button>
+          <div class="fw-body"><div>
+            <p class="fw-tags"><span>Oman Vision 2040</span><span>Holographic touch</span><span>AI media</span></p>
+            <p class="fw-desc">A 200-page national plan turned into a holographic touch story for COMEX Oman 2025: five pillars, fifteen tap-to-watch films.</p>
+            <p class="fw-metrics"><span><b>15</b>Stories, from 200+ pages</span><span><b>60s</b>Booth time we designed for</span><span><b>5 days</b>To make 15 AI films</span></p>
+            <p class="fw-actions"><a class="fw-cta" href="case-oman.html">Read case study <span aria-hidden="true">→</span></a></p>
+          </div></div>
+        </li>
+        <li class="fw-item" style="--c:#D9332B">
+          <span class="fw-bar" aria-hidden="true"><i></i></span>
+          <button class="fw-head" type="button" role="tab" id="fwTab2" aria-selected="false" aria-controls="fwShot2" data-i="2"><h3>A guided way to build the right switch plate</h3></button>
+          <div class="fw-body"><div>
+            <p class="fw-tags"><span>Spec-ready</span><span>Fewer errors</span><span>Easy to share</span></p>
+            <p class="fw-desc">Turning a purchase-driven configurator into a specification tool for architects and dealers, in a market with no online checkout.</p>
+            <p class="fw-metrics"><span><b>3 steps</b>Form, function, finish</span><span><b>Live</b>Validation at every action</span><span><b>3 endings</b>Save, bill of materials, image</span></p>
+            <p class="fw-actions"><a class="fw-cta" href="https://www.behance.net/gallery/238799271/Legrand-Arteor-Switch-Configurator-Case-Study" target="_blank" rel="noopener">Read case study <span aria-hidden="true">→</span></a></p>
+          </div></div>
+        </li>
+        </ol>
+        <div class="fw-stage">
+          <button class="fw-shot on" type="button" id="fwShot0" role="tabpanel" aria-labelledby="fwTab0" data-open-case="oha" style="--c:#E8692F; background:#FAF8F6" tabindex="-1">
+            <img class="shot-img" src="assets/work/oha.webp" alt="OHA Trends screens: health check, Orange zone result and active programme" loading="lazy" style="object-fit:contain; padding:7% 8% 4%; background:#FAF8F6; box-sizing:border-box">
+            <span class="meta"><span>2026</span><span>Case study</span></span>
+          </button>
+          <button class="fw-shot" type="button" id="fwShot1" role="tabpanel" aria-labelledby="fwTab1" data-open-case="oman" style="--c:#E0566B" tabindex="-1">
+            <img class="shot-img" src="assets/work/oman-v2.webp" alt="Three Oman Vision 2040 holographic screens: Invest in People, Diversify Economy, Drive Transparency" loading="lazy" style="object-fit:cover">
+            <span class="meta"><span>2025</span><span>Case study</span></span>
+          </button>
+          <button class="fw-shot" type="button" id="fwShot2" role="tabpanel" aria-labelledby="fwTab2" data-open-case="legrand" style="--c:#D9332B" tabindex="-1">
+            <img class="shot-img" src="assets/work/legrand-v3.webp" alt="The Arteor switch configurator on a laptop, finishes and colours step" loading="lazy" style="object-fit:contain; padding:9% 6% 4%; box-sizing:border-box; background:#F8F6F2">
+            <span class="meta"><span>2025</span><span>Case study</span></span>
+          </button>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS: a book you flip through =================
+       Edit the pages inside <template id="bookPages">, in reading order.
+       The script lays them out as a two-page book on desktop and a swipeable
+       stack on phones. Page 1 is the left page you open on; the last page is the
+       final right page. Paths with class="ink" draw themselves when shown. -->
+  <section class="process band" id="process" aria-labelledby="processTitle">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <div>
+          <h2 id="processTitle">My design process</h2>
+          <p class="hand-note">(the honest edition)</p>
+        </div>
+        <p>How it really goes on a deadline: fast, scrappy, and with AI speeding up every step. Turn the pages.</p>
+      </div>
+      <div class="book-stage">
+        <div class="book" id="book" role="group" aria-roledescription="book" aria-label="My design process">
+          <span class="cover" aria-hidden="true"></span>
+          <span class="edge l" aria-hidden="true"></span><span class="edge r" aria-hidden="true"></span>
+          <div class="bk-leaves" id="leaves"></div>
+        </div>
+      </div>
+      <div class="deck" id="deck" aria-label="My design process, swipe through"></div>
+      <div class="book-nav">
+        <button type="button" id="bookPrev" aria-label="Previous page">←</button>
+        <span id="bookCount" aria-live="polite">1 / 5</span>
+        <button type="button" id="bookNext" aria-label="Next page">→</button>
+      </div>
+      <p class="book-hint">grab a page corner and drag it, or click · ← → also work</p>
+    </div>
+
+    <template id="bookPages">
+      <article class="pg pg-title">
+        <span class="pg-kicker">Vol. 1</span>
+        <h3>The Design<br>Process</h3>
+        <span class="pg-by">by Aakansha Singh</span>
+        <span class="pg-scrawl">a very serious guide →</span>
+      </article>
+
+      <article class="pg pg-poster">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote class="big-quote">Whenever I'm about to do something, I think, <mark>“Would an idiot do that?”</mark> And if they would, I do not do that thing.</blockquote>
+        <p class="attrib"><img src="assets/process/dwight.webp" alt="Dwight Schrute"><span>Dwight Schrute<em>Assistant (to the) Regional Manager</em></span></p>
+        <span class="pg-scrawl">step 1. obviously.</span>
+      </article>
+
+      <article class="pg pg-kidding">
+        <span class="big">Kidding.</span>
+        <span class="sub">(mostly. it's still a solid filter.)</span>
+        <span class="pg-scrawl">here's what actually happens →</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><path class="ink" d="M40 90 C70 40, 120 110, 160 50"/><path class="ink" d="M150 44 L162 50 L156 62"/></svg>
+      </article>
+
+      <article class="pg pg-step">
+        <span class="num">01</span>
+        <h3>Decode the brief</h3>
+        <p>A kickoff with PM and engineering: the goal, the constraints and the deadline.</p>
+        <span class="ai-note"><b>✦ AI</b> Turns the PRD and kickoff notes into a problem statement and open questions. (It's why I built Brief Decoder.)</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><path class="ink" d="M40 50 C40 25, 80 25, 80 45 C80 60, 60 60, 60 75"/><circle class="ink" cx="60" cy="92" r="2"/><path class="ink" d="M110 45 C110 20, 150 20, 150 40 C150 55, 130 55, 130 70"/><circle class="ink" cx="130" cy="87" r="2"/><path class="ink" d="M168 30 C168 15, 186 15, 186 28 C186 36, 177 37, 177 46"/><circle class="ink" cx="177" cy="56" r="1.5"/></svg>
+        <span class="pg-scrawl">the brief is just where it starts</span>
+      </article>
+
+      <article class="pg pg-step">
+        <span class="num">02</span>
+        <h3>Audit &amp; benchmark</h3>
+        <p>A quick heuristic review of what exists today, any analytics we already have, and how the best products solve the same pattern.</p>
+        <span class="ai-note"><b>✦ AI</b> Perplexity and ChatGPT for fast pattern and competitor scans. I check every claim against the real product.</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><path class="ink" d="M30 20 H170 L120 70 V105 L80 95 V70 Z"/><path class="ink" d="M60 40 h80 M75 55 h50"/><path class="ink" d="M150 85 l14 14 m0 -14 l-14 14"/></svg>
+        <span class="pg-scrawl">no need to reinvent the dropdown</span>
+      </article>
+
+      <article class="pg pg-step">
+        <span class="num">03</span>
+        <h3>Map flows &amp; edge cases</h3>
+        <p>User flows, information architecture and every state: empty, loading, error, too much, too little.</p>
+        <span class="ai-note"><b>✦ AI</b> Claude stress-tests the flows and lists edge cases I'd otherwise find in QA.</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><rect class="ink" x="20" y="20" width="44" height="34" rx="3"/><rect class="ink" x="78" y="20" width="44" height="34" rx="3"/><rect class="ink" x="136" y="20" width="44" height="34" rx="3"/><rect class="ink" x="20" y="68" width="44" height="34" rx="3"/><rect class="ink" x="78" y="68" width="44" height="34" rx="3"/><rect class="ink" x="136" y="68" width="44" height="34" rx="3"/><path class="ink hl" d="M68 86 C66 60, 132 58, 134 84 C136 110, 70 112, 74 80"/></svg>
+        <span class="pg-scrawl">edge cases live here</span>
+      </article>
+
+      <article class="pg pg-step">
+        <span class="num">04</span>
+        <h3>Explore wide, then converge</h3>
+        <p>Two or three directions as rough wireframes, reviewed early with PM and devs, then one direction picked on purpose.</p>
+        <span class="ai-note"><b>✦ AI</b> Figma Make and Claude turn prompts into rough clickable concepts in minutes, so we compare real options instead of debating ideas.</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><rect class="ink" x="70" y="10" width="60" height="100" rx="10"/><path class="ink" d="M82 34 h36 M82 48 h24 M82 86 h36"/><path class="ink" d="M140 70 l16 30 l6 -12 l12 -2 z"/></svg>
+        <span class="pg-scrawl">rough is fine. fast is better.</span>
+      </article>
+
+      <article class="pg pg-step">
+        <span class="num">05</span>
+        <h3>Design, prototype, critique</h3>
+        <p>Hi-fi UI, a clickable prototype, then a design crit before anything ships.</p>
+        <span class="ai-note"><b>✦ AI</b> Figma AI to rename layers, replace placeholder content and make prototype links; drafts microcopy I always edit.</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><rect class="ink" x="30" y="40" width="140" height="44" rx="6"/><path class="ink" d="M30 24 h140 M30 18 v12 M170 18 v12"/><path class="ink" d="M186 40 v44 M180 40 h12 M180 84 h12"/><path class="ink hl" d="M50 62 h60"/></svg>
+        <span class="pg-scrawl">what happens when it's empty?</span>
+      </article>
+
+      <article class="pg pg-step">
+        <span class="num">06</span>
+        <h3>Hand off, QA, learn</h3>
+        <p>Specs and a walkthrough with developers, design QA on real builds, then watching the metric after launch to plan v2.</p>
+        <span class="ai-note"><b>✦ AI</b> Drafts specs and QA checklists, and helps turn tricky interactions into coded prototypes.</span>
+        <svg class="doodle" viewBox="0 0 200 120" aria-hidden="true"><path class="ink" d="M100 20 A40 40 0 1 1 62 48"/><path class="ink" d="M54 36 L62 50 L76 44"/><path class="ink" d="M86 64 l10 10 l20 -22"/></svg>
+        <span class="pg-scrawl">design QA is design too</span>
+      </article>
+
+      <article class="pg pg-end">
+        <span class="big">The End.</span>
+        <span class="sub">…until v2.</span>
+        <a class="pg-cta" href="#work">See it in real projects →</a>
+        <button class="pg-again" type="button" data-book-restart>read it again ↺</button>
+      </article>
+    </template>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="wrap reveal" id="about" aria-labelledby="aboutTitle">
+    <div class="about">
+      <div>
+        <h2 id="aboutTitle">A bit about me</h2>
+        <p class="hand-note">designer · always curious</p>
+      </div>
+      <div class="about-copy">
+        <p class="big">I didn't take the straight road into design. I took the scenic one, via law and a customer experience desk. Hop in.</p>
+      </div>
+    </div>
+
+    <!-- The road from law to product design. Add a stop by copying an <li>; logos live in assets/journey/. -->
+    <div class="journey">
+      <p class="jr-k">The long way round</p>
+      <ol class="jr-road">
+        <li><span class="jr-logo"><img src="assets/journey/law.png" alt=""></span><b>Studied law</b><span>Learnt to read the fine print, and to ask why before deciding anything.</span></li>
+        <li><span class="jr-logo"><img src="assets/journey/igp.png" alt="IGP"></span><b>Customer experience, IGP</b><span>Spent my days on the other end of the website, hearing exactly where people got stuck. I wanted to fix the screens behind the tickets.</span></li>
+        <li><span class="jr-logo"><img src="assets/journey/ux-course.png" alt="Google UX Design Certificate"></span><b>The Google UX course</b><span>Yes, the oh-so-famous one.</span></li>
+        <li><span class="jr-logo"><img src="assets/journey/ketto.png" alt="Ketto"></span><b>UX research intern, Ketto</b><span>First real users, first real findings.</span></li>
+        <li><span class="jr-logo"><img src="assets/journey/1702.png" alt="Seventeen o two"></span><b>UX/UI designer, 1702 Digital</b><span>Research and screens, end to end.</span></li>
+        <li><span class="jr-logo"><img src="assets/journey/evolutionco.png" alt="EvolutionCo"></span><b>UX designer, EvolutionCo</b><span>Including the Oman Vision 2040 story.</span></li>
+        <li><span class="jr-logo"><img src="assets/journey/oha.png" alt="One Health Assist"></span><b>Product designer, One Health Assist</b><span>Designing for healthcare, where clarity really counts.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= AI EXPERIMENTS =================
+       Three tabs: Images, Videos, Games.
+       Images: put files in assets/ai/images and add a .pin button (data-i is its order).
+       Videos: put files in assets/ai/videos and set data-src on a .vid figure,
+               e.g. <figure class="vid" data-src="assets/ai/videos/loop.mp4">.
+       Games: single HTML files in assets/ai/games, with a screenshot in thumbs/. -->
+  <section class="wrap reveal" id="experiments" aria-labelledby="expTitle">
+    <div class="sec-head">
+      <div>
+        <h2 id="expTitle">I tried a thing with AI</h2>
+        <p class="hand-note">then another, and another. Now I can't stop.</p>
+      </div>
+      <p>Flick a pen, play a tune, pour a latte, meet a greedy bunny or spin the planets. There's a bit of everything.</p>
+    </div>
+
+    <!-- Featured AI product: links to its own case study page (brief-decoder.html) -->
+    <article class="feat-ai feat-orrery">
+      <div class="fa-shot fa-live3d" id="orreryLive">
+        <img src="assets/ai/games/thumbs/orrery.webp" alt="The Orrery: a brass clockwork solar system" loading="lazy">
+        <span class="fa-hint" aria-hidden="true">↖ go on, drag it</span>
+      </div>
+      <div class="fa-body">
+        <p class="fa-kicker">Interactive · 3D</p>
+        <h3>The Orrery</h3>
+        <p class="fa-lead">A brass clockwork solar system you can spin, zoom and wind back to the sky on your birthday.</p>
+        <p class="fa-stack">Three.js</p>
+        <p class="fa-actions">
+          <button class="fa-cta" type="button" data-game="orrery" data-title="The Orrery">Open full screen <span aria-hidden="true">↗</span></button>
+        </p>
+      </div>
+    </article>
+
+    <div class="exp-bar">
+      <p class="exp-more">More experiments</p>
+      <div class="exp-tabs" id="expTabs" role="tablist" aria-label="Experiment type">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tabImages" aria-controls="panelImages" aria-selected="true">Graphics <i>4</i></button>
+        <button type="button" role="tab" id="tabGames" aria-controls="panelGames" aria-selected="false">Games <i>4</i></button>
+        <button type="button" role="tab" id="tabInteractive" aria-controls="panelInteractive" aria-selected="false">Interactive <i>2</i></button>
+        <button type="button" role="tab" id="tabStories" aria-controls="panelStories" aria-selected="false">More <i>2</i></button>
+      </div>
+    </div>
+
+    <div class="exp-panel on" id="panelImages" role="tabpanel" aria-labelledby="tabImages">
+      <div class="pins">
+          <button class="pin" type="button" data-i="0" style="--rot:-2.2deg">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/ai/images/butterday.webp" alt="butterday: Meet your sunny side. A warm breakfast brand poster." loading="lazy" style="aspect-ratio:4/5">
+            <span class="pin-cap"><b>butterday</b><span>Meet your sunny side</span></span>
+          </button>
+          <button class="pin" type="button" data-i="1" style="--rot:1.6deg">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/ai/images/slowleaf.webp" alt="slowleaf: Nature, by the spoonful. A plant-bowl poster for a slow-food brand." loading="lazy" style="aspect-ratio:4/5">
+            <span class="pin-cap"><b>slowleaf</b><span>Nature, by the spoonful</span></span>
+          </button>
+          <button class="pin" type="button" data-i="2" style="--rot:-1deg">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/ai/images/bun-club.webp" alt="Bun Club: Big Crunch. Bold type for a crispy chicken burger." loading="lazy" style="aspect-ratio:4/5">
+            <span class="pin-cap"><b>Bun Club</b><span>Big Crunch</span></span>
+          </button>
+          <a class="pin" href="case-cura.html" data-go style="--rot:-1.6deg" aria-label="Read the sleep apnea carousel case study">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/ai/images/cura.webp" alt="Breathing, Interrupted: a four-slide sleep apnea awareness carousel" loading="lazy" style="aspect-ratio:776/884; object-fit:cover">
+            <span class="pin-cap"><b>Case study <svg class="go-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></b><span>Breathing, Interrupted</span></span>
+          </a>
+      </div>
+    </div>
+    
+    <div class="exp-panel" id="panelInteractive" role="tabpanel" aria-labelledby="tabInteractive" hidden>
+      <div class="games">
+      <article class="game"> <button class="game-shot" type="button" data-game="make-your-coffee" data-title="Make your coffee" aria-label="Play Make your coffee"> <img src="assets/ai/games/thumbs/make-your-coffee.webp" alt="" loading="lazy"> <span class="play-btn" aria-hidden="true">▶</span> </button> <div class="game-body"> <h3>Make your coffee</h3> <p>Hold to pour, froth the milk, draw in the foam. Find out what your order says about you.</p> <button class="game-cta" type="button" data-game="make-your-coffee" data-title="Make your coffee">Play now <span aria-hidden="true">→</span></button> </div> </article>
+      <article class="game"> <button class="game-shot" type="button" data-game="koi-pond" data-title="Koi pond" aria-label="Open Koi pond"> <img src="assets/ai/games/thumbs/koi-pond.webp" alt="" loading="lazy"> <span class="play-btn" aria-hidden="true">▶</span> </button> <div class="game-body"> <h3>Koi pond</h3> <p>A quiet pond with koi that swim over when you tap to feed them. Good for a two-minute breather.</p> <button class="game-cta" type="button" data-game="koi-pond" data-title="Koi pond">Feed the koi <span aria-hidden="true">→</span></button> </div> </article>
+      </div>
+    </div>
+    <div class="exp-panel" id="panelGames" role="tabpanel" aria-labelledby="tabGames" hidden>
+      <div class="games">
+      <article class="game">
+            <button class="game-shot" type="button" data-game="snakes-and-ladders" data-title="Snakes &amp; Ladders" aria-label="Play Snakes &amp; Ladders">
+              <img src="assets/ai/games/thumbs/snakes-and-ladders.webp" alt="" loading="lazy">
+              <span class="play-btn" aria-hidden="true">▶</span>
+            </button>
+            <div class="game-body">
+              <h3>Snakes &amp; Ladders</h3>
+              <p>A wooden-board classic with hand-drawn snakes. Play the computer or a friend.</p>
+              <button class="game-cta" type="button" data-game="snakes-and-ladders" data-title="Snakes &amp; Ladders">Play now <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <article class="game">
+            <button class="game-shot" type="button" data-game="pen-fight" data-title="Pen Fight" aria-label="Play Pen Fight">
+              <img src="assets/ai/games/thumbs/pen-fight.webp" alt="" loading="lazy">
+              <span class="play-btn" aria-hidden="true">▶</span>
+            </button>
+            <div class="game-body">
+              <h3>Pen Fight</h3>
+              <p>The school-desk game: flick your pen, knock theirs off the desk. Report cards included.</p>
+              <button class="game-cta" type="button" data-game="pen-fight" data-title="Pen Fight">Play now <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <article class="game">
+            <button class="game-shot" type="button" data-game="keys-that-sing" data-title="Keys That Sing" aria-label="Play Keys That Sing">
+              <img src="assets/ai/games/thumbs/keys-that-sing.webp" alt="" loading="lazy">
+              <span class="play-btn" aria-hidden="true">▶</span>
+            </button>
+            <div class="game-body">
+              <h3>Keys That Sing</h3>
+              <p>A writing pad where every key plays a note. Vowels ring, full stops land on chords.</p>
+              <button class="game-cta" type="button" data-game="keys-that-sing" data-title="Keys That Sing">Play now <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <article class="game">
+            <button class="game-shot" type="button" data-game="dont-crush-it" data-title="Don’t Crush It" aria-label="Play Don’t Crush It">
+              <img src="assets/ai/games/thumbs/dont-crush-it.webp" alt="" loading="lazy">
+              <span class="play-btn" aria-hidden="true">▶</span>
+            </button>
+            <div class="game-body">
+              <h3>Don’t Crush It</h3>
+              <p>A tiny claw machine full of squishy prizes. Line it up, drop the claw, and hold gently.</p>
+              <button class="game-cta" type="button" data-game="dont-crush-it" data-title="Don’t Crush It">Play now <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+      </div>
+    </div>
+    <div class="exp-panel" id="panelStories" role="tabpanel" aria-labelledby="tabStories" hidden>
+      <div class="games">
+          <article class="game"> <a class="game-shot" href="brief-decoder.html" data-go aria-label="Read the Brief Decoder case study"> <img src="assets/ai/brief-decoder.webp" alt="" loading="lazy"> </a> <div class="game-body"> <h3>Brief Decoder</h3> <p>An AI tool that separates what a design brief actually says from what still needs a conversation.</p> <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0"><a class="game-cta" href="brief-decoder.html" data-go>Case study <span aria-hidden="true">→</span></a> <a class="game-cta" href="https://portfolio-animations-experiments.vercel.app/" target="_blank" rel="noopener" style="background:none;color:inherit;border:1.5px solid currentColor">Try it live <span aria-hidden="true">↗</span></a></p> </div> </article>
+          <article class="game">
+            <button class="game-shot" type="button" data-game="bunny-packed-too-much" data-title="The Bunny Who Packed Too Much" aria-label="Read The Bunny Who Packed Too Much">
+              <img src="assets/ai/games/thumbs/bunny-packed-too-much.webp" alt="" loading="lazy">
+              <span class="play-btn" aria-hidden="true">▶</span>
+            </button>
+            <div class="game-body">
+              <h3>The Bunny Who Packed Too Much</h3>
+              <p>A picture book I wrote and illustrated with AI. Pip packs far too much for a picnic, and every time something falls out, a new friend tags along.</p>
+              <button class="game-cta" type="button" data-game="bunny-packed-too-much" data-title="The Bunny Who Packed Too Much">Read the book <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OFF THE CLOCK =================
+       Move the cursor over this section and the photos follow it.
+       To add a photo: put it in assets/offclock/ and add an <img> to #trailPics. -->
+  <section class="offclock" id="offclock" aria-labelledby="offTitle">
+    <div class="oc-sky" id="ocSky" aria-hidden="true"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><span class="stars"></span></div>
+    <p class="oc-skytag" id="ocSkyTag" aria-hidden="true"></p>
+    <div class="oc-grid">
+      <div class="oc-text">
+        <h2 id="offTitle">When I'm not designing</h2>
+        <p class="oc-sub">I'm probably outside taking photos of the sky again, or of a squirrel or parrot that sat still long enough. Or baking. Or on a yoga mat. Or deep in a book.</p>
+        <p class="oc-nudge">go on, snoop through my camera roll <span>→</span></p>
+      </div>
+      <div class="ph-stage">
+        <div class="ph" id="ph">
+          <div class="ph-btn a"></div><div class="ph-btn b"></div><div class="ph-btn c"></div>
+          <div class="ph-scr is-open" id="phScr">
+            <div class="ph-status"><span id="phClock">9:41</span><span class="ph-isl"></span><span class="ph-ico"><i></i><i></i><b></b></span></div>
+            <div class="ph-home">
+              <div class="ph-widget"><span class="w-day" id="phDay"></span><span class="w-date" id="phDate"></span><span class="w-note">croissant o'clock</span></div>
+              <div class="ph-apps">
+                <span class="app"><i style="--c:#F5C33B">✎</i>Notes</span><span class="app"><i style="--c:#2A2927">♪</i>Music</span><span class="app"><i style="--c:#E8692F">❋</i>Recipes</span><span class="app"><i style="--c:#7FB5C9">☁</i>Weather</span>
+                <span class="app"><i style="--c:#5E8A4E">✿</i>Yoga</span><span class="app"><i style="--c:#B0306A">❏</i>Books</span><span class="app"><i style="--c:#1F1C18">◆</i>Figma</span>
+                <button class="app photos" id="phOpen" aria-label="Open Photos"><i></i>Photos</button>
+              </div>
+              <span class="ph-tap">tap me</span>
+              <div class="ph-dock"><span style="--c:#46A35E">✆</span><span style="--c:#4A8BD8">✉</span><span style="--c:#F1EEE7;color:#1f1c18">◎</span><span style="--c:#D9482F">♥</span></div>
+            </div>
+            <div class="ph-gal" id="phGal">
+              <div class="g-top"><b class="g-title">Photos</b><span class="g-ic">＋</span><span class="g-av">AS</span></div>
+              <div class="g-pane on" id="gpPhotos">
+                <div class="ph-mem" id="phMem"></div>
+                <div class="g-day"><div><b>Today</b><span>Mumbai</span></div><i>✓</i></div>
+                <div class="ph-grid g-mosaic" id="phGrid"></div>
+              </div>
+              <div class="g-pane" id="gpCol">
+                <div class="g-sec"><b>Pinned</b><span>Edit</span></div>
+                <div class="g-pins"><button data-pin="fav"><i>☆</i>Favourites</button><button data-pin="all"><i>▢</i>All photos</button><button data-pin="shuffle"><i>⤨</i>Surprise me</button></div>
+                <div class="g-sec"><b>Albums</b><span>View all</span></div>
+                <div class="g-albums" id="phAlb"></div>
+              </div>
+              <nav class="g-nav"><button class="on" data-tab="gpPhotos">Photos</button><button data-tab="gpCol">Collections</button><span class="g-search">⌕</span></nav>
+            </div>
+            <div class="ph-view" id="phView">
+              <div class="ph-bars" id="phBars"></div>
+              <button class="ph-x" id="phX" aria-label="Close">✕</button>
+              <button class="ph-heart" id="phHeart" aria-label="Like">♡</button>
+              <img id="phImg" alt="">
+              <p class="ph-cap" id="phCap"></p>
+              <p class="ph-help">tap sides to flip</p>
+            </div>
+            <span class="ph-ind"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trail-pics" id="trailPics" hidden>
+      <img src="assets/offclock/choc-bars.webp" alt="Homemade dark chocolate bars with nuts and cranberries">
+      <img src="assets/offclock/parrot.webp" alt="A green parakeet on a branch">
+      <img src="assets/offclock/dumbbells.webp" alt="Two dumbbells on a gym floor">
+      <img src="assets/offclock/choc-cake.webp" alt="A chocolate almond cake fresh from the oven">
+      <img src="assets/offclock/nut-cookies.webp" alt="A plate of nutty homemade cookies">
+      <img src="assets/offclock/frangipani.webp" alt="White frangipani flowers">
+      <img src="assets/offclock/poolside.webp" alt="Poolside at dusk between tall towers">
+      <img src="assets/offclock/seagulls.webp" alt="Seagulls over a boat wake">
+      <img src="assets/offclock/sea-sunset.webp" alt="The sun setting over the sea from a rocky shore">
+      <img src="assets/offclock/zentangle-cupcake.webp" alt="A detailed black pen zentangle drawing of a cupcake">
+      <img src="assets/offclock/pour-painting.webp" alt="A pink and gold acrylic pour painting">
+      <img src="assets/offclock/squirrel.webp" alt="A squirrel on a palm trunk">
+      <img src="assets/offclock/gorge.webp" alt="Wading through a narrow river gorge">
+      <img src="assets/offclock/aerial-silks.webp" alt="Upside down in aerial silks">
+      <img src="assets/offclock/homemade-pizza.webp" alt="A homemade pizza fresh out of the oven">
+      <img src="assets/offclock/monsoon-trek.webp" alt="A monsoon trek by a waterfall">
+      <img src="assets/offclock/bookshelf.webp" alt="A shelf of books">
+      <img src="assets/offclock/lake-sunset.webp" alt="Sunset over a lake">
+      <img src="assets/offclock/cookies.webp" alt="A tray of homemade cookies">
+      <img src="assets/offclock/seaside.webp" alt="Sitting by the sea at sunset">
+      <img src="assets/offclock/crescent-moon.webp" alt="A crescent moon in a dark sky">
+      <img src="assets/offclock/beach-sunset.webp" alt="An orange sunset over the sea">
+      <img src="assets/offclock/chocolate-bark.webp" alt="Homemade chocolate bark with cherries and almonds">
+      <img src="assets/offclock/gorge-rest.webp" alt="Resting on a rock inside a gorge">
+      <img src="assets/offclock/night-sky.webp" alt="A sky full of stars">
+    </div>
+  </section>
+
+</main>
+
+  <!-- ================= FOOTER: contact + a little game ================= -->
+  <footer class="site-foot" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap foot-grid reveal">
+      <div class="foot-talk">
+        <h2 id="contactTitle">Complex product?<br><span style="white-space:nowrap">Let's make it simple.</span></h2>
+        <p class="contact-sub">I'm open to product design roles and the occasional freelance project.</p>
+        <div class="mail"><a class="mail-link" href="mailto:aakanshasingh113@gmail.com"><code id="email">aakanshasingh113@gmail.com</code><span class="arr" aria-hidden="true">↗</span></a><button class="copy" id="copyBtn" type="button">Copy email</button></div>
+        <ul class="stamps">
+          <li><a href="https://www.linkedin.com/in/aakansha-s-97402917b" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/aakanshasingh2" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="assets/Aakansha-Singh-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+
+      <div class="toss" id="toss">
+        <div class="toss-head">
+          <div><b>Before you go…</b><span>flick the paper ball into the bin</span></div>
+          <div class="toss-score"><span>score <b id="tossScore">0</b></span><span>best <b id="tossBest">0</b></span></div>
+        </div>
+        <canvas id="tossCanvas" aria-label="Paper toss game. Drag the paper ball back and let go to throw it into the bin."></canvas>
+        <p class="toss-msg" id="tossMsg" aria-live="polite">drag the ball back, then let go</p>
+      </div>
+    </div>
+    <div class="wrap foot-bar">
+      <span>© <span id="year">2026</span> Aakansha Singh</span>
+      <span class="hand">designed with <b class="cups" id="cups">27</b> cups of coffee (and counting) <span class="mug" aria-hidden="true">☕<i></i><i></i><i></i></span></span>
+      <script>
+        /* the coffee counter never stops: it ticks up a little every few seconds, forever */
+        (function(){
+          var el = document.getElementById('cups'); if(!el) return;
+          var n = 14 + Math.floor(Math.random() * 30);
+          /* odometer: every digit is a little wheel of 0-9 that rolls to its value */
+          var wheels = [];
+          function build(str){
+            el.textContent = ''; wheels = [];
+            str.split('').forEach(function(ch){
+              if(!/\d/.test(ch)){ var s = document.createElement('span'); s.className = 'odo-sep'; s.textContent = ch; el.appendChild(s); wheels.push(null); return; }
+              var w = document.createElement('span'); w.className = 'odo'; var strip = document.createElement('span'); strip.className = 'odo-strip';
+              for(var d = 0; d <= 9; d++){ var c = document.createElement('span'); c.textContent = d; strip.appendChild(c); }
+              w.appendChild(strip); el.appendChild(w); wheels.push(strip);
+            });
+          }
+          function show(){
+            var str = n.toLocaleString('en-IN');
+            if(wheels.length !== str.length) build(str);
+            str.split('').forEach(function(ch, i){ if(wheels[i]) wheels[i].style.transform = 'translateY(' + (-ch * 10) + '%)'; });
+          }
+          show();
+          (function next(){ setTimeout(function(){ if(n < 99){ n += 1; show(); next(); } }, 2500 + Math.random() * 2500); })();
+        })();
+      </script>
+      <a href="#top">Back to the desk ↑</a>
+    </div>
+  </footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" data-close aria-label="Close">×</button>
+  <button class="lb-nav prev" type="button" id="lbPrev" aria-label="Previous image">←</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" type="button" id="lbNext" aria-label="Next image">→</button>
+</dialog>
+
+<dialog id="gameDlg" class="game-dlg" aria-labelledby="gameTitle">
+  <div class="gd-bar"><b id="gameTitle"></b><span><a id="gameNewTab" href="#" target="_blank" rel="noopener">open in new tab ↗</a><button type="button" data-close aria-label="Close game">×</button></span></div>
+  <iframe id="gameFrame" title="Game" allow="autoplay; fullscreen"></iframe>
+</dialog>
+
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/intro.js"></script>
+<script src="assets/js/desk.js"></script>
+<script src="assets/js/desk-plus.js"></script>
+<script src="assets/js/cases.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/process.js"></script>
+<script src="assets/js/experiments.js"></script>
+<script src="assets/js/toss.js"></script>
+<script src="assets/js/phone.js"></script>
+  <script src="assets/js/sketch.js"></script>
+<script src="assets/js/journey.js"></script>
+<script src="assets/js/about-me.js"></script>
+<script src="assets/js/knowledge.js"></script>
+<script src="assets/js/chat.js"></script>
+<script>(function(){var c=document.getElementById('tidyChk'),m=document.getElementById('modes'),d=document.getElementById('top');if(!c||!m)return;var l=c.querySelector('.tl');
+function sync(){var t=d.classList.contains('tidy');c.classList.toggle('on',t);c.setAttribute('aria-checked',t);if(l)l.textContent=t?'bring it all back':'clear my desk'}
+c.addEventListener('click',function(){var t=d.classList.contains('tidy');m.querySelector('[data-mode="'+(t?'play':'tidy')+'"]').click();setTimeout(sync,0)});
+new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['class']});sync();})();</script>
+<script>(function(){var nav=document.querySelector('#topbar .nav'),pen=nav&&nav.querySelector('.pen'),ul=nav&&nav.querySelector('.uline');if(!pen)return;var hov=null,cur=null;
+function draw(){var a=hov||nav.querySelector('a.active');if(a===cur)return;cur=a;
+if(!a){ul.style.transition='opacity .3s';ul.style.opacity=0;pen.classList.remove('show');return}
+var r=a.getBoundingClientRect(),n=nav.getBoundingClientRect(),x=r.left-n.left+12,w=r.width-24,y=r.bottom-n.top-6;
+ul.style.transition='none';ul.style.opacity=1;ul.style.left=x+'px';ul.style.top=(y+1)+'px';ul.style.width=w+'px';ul.style.clipPath='inset(0 100% 0 0)';
+pen.style.transition='none';pen.classList.remove('lift');pen.style.left=(x-57)+'px';pen.style.top=(y-21)+'px';pen.classList.add('show');clearTimeout(window.__penT);
+void ul.offsetWidth;
+ul.style.transition='clip-path .5s cubic-bezier(.5,0,.3,1)';ul.style.clipPath='inset(0 0 0 0)';
+pen.style.transition='';pen.style.left=(x+w-57)+'px';window.__penT=setTimeout(function(){pen.classList.add('lift')},900);}
+nav.querySelectorAll('a:not(.rmenu a)').forEach(function(a){a.addEventListener('mouseenter',function(){hov=a;draw()});a.addEventListener('mouseleave',function(){hov=null;setTimeout(draw,60)})});
+var mo=new MutationObserver(draw);nav.querySelectorAll('a').forEach(function(a){mo.observe(a,{attributes:true,attributeFilter:['class']})});addEventListener('resize',function(){cur=null;draw()});setTimeout(draw,500)})();</script>
+<script>(function(){var el=document.getElementById('offclock'),tag=document.getElementById('ocSkyTag');if(!el)return;
+function set(){var d=new Date(),ist=new Date(d.getTime()+(d.getTimezoneOffset()+330)*60000),hr=ist.getHours()+ist.getMinutes()/60,p;
+p=hr<5?'night':hr<7?'dawn':hr<16.5?'day':hr<19?'golden':hr<20?'dusk':'night';
+el.dataset.sky=p;var t=ist.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+tag.textContent={night:'it\u2019s '+t+' in Mumbai · stars out',dawn:'it\u2019s '+t+' in Mumbai · sunrise',day:'it\u2019s '+t+' in Mumbai · clear skies',golden:'it\u2019s '+t+' in Mumbai · golden hour, my favourite',dusk:'it\u2019s '+t+' in Mumbai · sunset'}[p];
+var s=el.querySelector('.stars');if(s&&!s.childElementCount){for(var i=0;i<40;i++){var b=document.createElement('b');b.style.left=Math.random()*100+'%';b.style.top=Math.random()*60+'%';b.style.animationDelay=(Math.random()*4)+'s';s.appendChild(b)}}}
+set();setInterval(set,60000);})();</script>
+<script>(function(){var b=document.getElementById('orreryLive');if(!b)return;b.style.cursor='pointer';b.addEventListener('click',function(e){if(!b.classList.contains('ready')){var x=document.querySelector('.feat-orrery [data-game]');if(x)x.click()}});if(!('IntersectionObserver' in window)||innerWidth<760){var hn=b.querySelector('.fa-hint');if(hn)hn.textContent='tap to explore';return}var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var f=document.createElement('iframe');f.src='assets/ai/games/orrery.html';f.title='The Orrery, interactive 3D';f.loading='lazy';f.setAttribute('allow','autoplay');f.onload=function(){b.classList.add('ready')};b.appendChild(f)},{rootMargin:'200px'});io.observe(b)})();</script>
+
+</body>
+</html>

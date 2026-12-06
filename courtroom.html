@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courtroom preview · Aakansha Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600;700&family=Special+Elite&display=swap">
+<style>
+:root{--bg:#FAF7F0;--ink:#1f1b16;--mute:#6b6257;--red:#D6402B;--manila:#E9D3A1;--manila2:#DDBF83;--paper:#FFFDF7;--display:'Bricolage Grotesque',system-ui,sans-serif;--hand:'Caveat',cursive;--type:'Special Elite',monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 24px 120px}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.tag{display:inline-block;margin-top:28px;font-family:var(--type);font-size:13px;letter-spacing:.08em;color:var(--red);border:1.5px solid var(--red);padding:4px 10px;transform:rotate(-2deg)}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:18px}
+.sub{font-family:var(--hand);font-size:28px;color:var(--red);margin-top:10px}
+
+/* case files */
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.file{position:relative;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.file:nth-child(1){transform:rotate(-1.5deg)}.file:nth-child(2){transform:rotate(1deg)}.file:nth-child(3){transform:rotate(-.5deg)}
+.file:hover{transform:translateY(-10px) rotate(0)}
+.file .tab{width:44%;height:22px;background:var(--manila2);border-radius:10px 10px 0 0;margin-left:14px;font-family:var(--type);font-size:11px;padding:5px 12px;color:#5a4521}
+.file .body{background:var(--manila);border-radius:4px 12px 12px 12px;padding:18px 18px 52px;box-shadow:0 14px 30px -18px rgba(60,40,10,.5)}
+.file .photo{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#fff;padding:6px;box-shadow:0 2px 6px rgba(0,0,0,.12);transform:rotate(1.5deg)}
+.file .photo img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.file .clip{position:absolute;top:30px;right:30px;width:14px;height:40px;border:3px solid #9a9a9a;border-radius:8px;z-index:2}
+.file .no{font-family:var(--type);font-size:12px;color:#5a4521;margin-top:16px}
+.file .charge{font-size:20px;font-weight:700;line-height:1.2;margin-top:4px}
+.file .stamp{position:absolute;bottom:18px;right:16px;font-family:var(--type);font-size:12px;color:var(--red);border:2px solid var(--red);padding:3px 8px;transform:rotate(-8deg);opacity:.85}
+.file.ruled .stamp{background:var(--red);color:#fff}
+
+/* courtroom */
+.court{margin-top:80px;display:none}
+.court.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.bench{background:#3b2a1d;color:#f3e6cf;border-radius:20px 20px 0 0;padding:28px 32px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.bench h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.bench .meta{font-family:var(--type);font-size:12px;opacity:.75}
+.steps{display:flex;gap:6px;background:#2c1f15;padding:10px 32px;flex-wrap:wrap}
+.steps button{font:600 13px var(--display);background:none;border:0;color:#c9b597;padding:8px 12px;border-radius:999px;cursor:pointer}
+.steps button.on{background:#f3e6cf;color:#2c1f15}
+.stage{background:var(--paper);border:1.5px solid #e6dccb;border-top:0;border-radius:0 0 20px 20px;padding:40px 32px;min-height:380px}
+.panel{display:none}.panel.on{display:block;animation:rise .45s}
+.label{font-family:var(--type);font-size:13px;color:var(--red);letter-spacing:.06em}
+.panel h3{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:8px;max-width:640px;line-height:1.1}
+.panel p.lead{color:var(--mute);font-size:17px;line-height:1.55;max-width:620px;margin-top:12px}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.ex{background:#fff;border:1.5px dashed #d8ccb6;border-radius:12px;padding:16px;font-size:15px;line-height:1.4}
+.ex b{display:block;font-family:var(--type);font-weight:400;font-size:12px;color:var(--mute);margin-bottom:6px}
+.quote{font-family:var(--hand);font-size:26px;line-height:1.15;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 8px 20px -14px rgba(0,0,0,.4);position:relative}
+.quote small{display:block;font-family:var(--display);font-size:12px;color:var(--mute);margin-top:6px}
+.objections{margin-top:26px;display:grid;gap:12px;max-width:760px}
+.obj{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:#fff;border-radius:12px;padding:14px 18px;border:1.5px solid #eee3d2}
+.obj .q{font-weight:600}.obj .a{color:var(--mute)}
+.obj .arrow{font-family:var(--type);color:var(--red);font-size:12px}
+.final{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-top:24px}
+.final img{width:100%;border-radius:14px;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+.final ul{list-style:none;padding:0;display:grid;gap:10px}
+.final li{padding-left:22px;position:relative;font-size:16px;line-height:1.4}
+.final li:before{content:'§';position:absolute;left:0;color:var(--red);font-weight:700}
+
+/* gavel */
+.ruling{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap}
+.gavel{width:120px;height:120px;border-radius:50%;border:0;background:#f1e7d6;cursor:pointer;position:relative;flex:none}
+.gavel svg{width:84px;transform-origin:70% 80%;transition:transform .12s}
+.gavel:hover svg{transform:rotate(-14deg)}
+.gavel.hit svg{animation:bang .45s}
+@keyframes bang{0%{transform:rotate(-35deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.ruling .hint{font-family:var(--hand);font-size:26px;color:var(--mute)}
+.verdict{display:none;margin-top:28px;background:var(--red);color:#fff;border-radius:16px;padding:26px 28px;position:relative;overflow:hidden}
+.verdict.on{display:block;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{from{transform:scale(1.25) rotate(-3deg);opacity:0}}
+.verdict .v{font-family:var(--type);font-size:13px;letter-spacing:.1em;opacity:.85}
+.verdict h4{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.verdict p{margin-top:8px;font-size:16px;line-height:1.5;max-width:640px;opacity:.95}
+.verdict a{display:inline-block;margin-top:16px;background:#fff;color:var(--red);padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}
+.next{margin-top:28px;display:flex;justify-content:flex-end}
+.next button{font:700 14px var(--display);background:var(--ink);color:#fff;border:0;padding:12px 20px;border-radius:999px;cursor:pointer}
+.note{margin-top:60px;font-family:var(--hand);font-size:22px;color:var(--mute);text-align:center}
+@media(max-width:780px){.files,.exhibits,.final{grid-template-columns:1fr}.obj{grid-template-columns:1fr}.obj .arrow{display:none}}
+.brief{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:24px}
+.facts{background:#fff;border:1.5px solid #eee3d2;border-radius:14px;padding:6px 18px}
+.facts div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed #e6dccb;font-size:14px}
+.facts div:last-child{border:0}.facts span{color:var(--mute);font-family:var(--type);font-size:12px}.facts b{text-align:right;font-weight:600}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.party{background:#fff;border-radius:14px;padding:16px 18px;border:1.5px solid #eee3d2}
+.party h5{font-family:var(--type);font-weight:400;font-size:12px;color:var(--red);margin-bottom:8px}
+.party li{font-size:14px;line-height:1.5;margin-left:16px}
+.why{margin-top:14px;font-size:14px;color:var(--mute);line-height:1.5;max-width:640px}
+.why b{color:var(--ink)}
+@media(max-width:780px){.brief,.parties{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+  <a class="back" href="index.html">← back to portfolio</a>
+  <div class="tag">PREVIEW · WORK SECTION CONCEPT</div>
+  <h1>The cases.</h1>
+  <p class="sub">Former law student. I still argue, just with prototypes now.</p>
+
+  <div class="files">
+    <button class="file" data-case="oha">
+      <div class="tab">CASE NO. 01</div><span class="clip"></span>
+      <div class="body">
+        <div class="photo"><img src="assets/work/oha.webp" alt=""></div>
+        <div class="no">One Health Assist · 2026</div>
+        <div class="charge">The People vs. a clinical framework nobody could use</div>
+      </div>
+      <span class="stamp">OPEN CASE</span>
+    </button>
+    <a class="file" href="https://www.behance.net/aakanshasingh2" target="_blank">
+      <div class="tab">CASE NO. 02</div><span class="clip"></span>
+      <div class="body">
+        <div class="photo"><img src="assets/work/legrand-v3.webp" alt=""></div>
+        <div class="no">Legrand</div>
+        <div class="charge">The People vs. a product nobody understood at first glance</div>
+      </div>
+      <span class="stamp">ON BEHANCE</span>
+    </a>
+    <a class="file" href="https://www.behance.net/aakanshasingh2" target="_blank">
+      <div class="tab">CASE NO. 03</div><span class="clip"></span>
+      <div class="body">
+        <div class="photo"><img src="assets/work/oman-v2.webp" alt=""></div>
+        <div class="no">COMEX 2025</div>
+        <div class="charge">The People vs. a trade-show booth people walk past</div>
+      </div>
+      <span class="stamp">ON BEHANCE</span>
+    </a>
+  </div>
+
+  <section class="court" id="court">
+    <div class="bench">
+      <div>
+        <div class="meta">CASE NO. 01 · ONE HEALTH ASSIST · TRENDS</div>
+        <h2>The People vs. a clinical framework<br>nobody could use</h2>
+      </div>
+      <div class="meta">Counsel for design: Aakansha Singh</div>
+    </div>
+    <div class="steps">
+      <button class="on" data-p="0">Case brief</button>
+      <button data-p="1">Exhibit A</button>
+      <button data-p="2">Witnesses</button>
+      <button data-p="3">Cross-examination</button>
+      <button data-p="4">Closing argument</button>
+    </div>
+    <div class="stage">
+      <div class="panel on">
+        <div class="label">CASE BRIEF · WHAT THIS IS ABOUT</div>
+        <h3>Designing an obesity care experience beyond weight loss.</h3>
+        <div class="brief">
+          <div>
+            <p class="lead" style="margin-top:0">One Health Assist (OHA) is a healthcare app with doctor consultations, diagnostics, and fitness and nutrition trackers. These services lived side by side, but nothing tied them together around a real health concern.</p>
+            <p class="lead">So OHA built <b>Trends</b>: programmes for specific health concerns like obesity, diabetes, PCOS and gut health. We started with <b>obesity care</b>, combining medical guidance, nutrition, mental wellness, fitness and diagnostics into three plans of 3, 6 and 12 months.</p>
+            <p class="lead">The goal: help people understand their health risks, choose the right plan, and manage their health with continuous professional support.</p>
+          </div>
+          <div class="facts">
+            <div><span>ROLE</span><b>Product Designer</b></div>
+            <div><span>COMPANY</span><b>One Health Assist</b></div>
+            <div><span>PLATFORM</span><b>Mobile app</b></div>
+            <div><span>SCOPE</span><b>Research, product strategy, IA, user journeys, UX/UI</b></div>
+            <div><span>WORKED WITH</span><b>Product team, healthcare experts</b></div>
+            <div><span>YEAR</span><b>2026</b></div>
+          </div>
+        </div>
+        <div class="parties">
+          <div class="party"><h5>THE BUSINESS WANTED</h5><ul><li>The right plan enrolments</li><li>Less friction to enrol</li><li>More use of existing OHA services</li><li>People to stay for the long term</li><li>A framework to reuse for future programmes</li></ul></div>
+          <div class="party"><h5>THE USER WANTED</h5><ul><li>To understand their health risks</li><li>To choose a plan that suits them</li><li>Personal, professional guidance</li><li>Help managing daily activities</li><li>To see real progress</li></ul></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">EXHIBIT A · THE PROBLEM</div>
+        <h3>A strong clinical framework. Very hard to turn into an app.</h3>
+        <p class="lead">OHA wanted to bring consultations, diagnostics, fitness and nutrition together into one obesity care programme. The experts had the questionnaires and scoring ready. My job was making it make sense to a person holding a phone.</p>
+        <div class="exhibits">
+          <div class="ex"><b>EXHIBIT A-1</b>"Which plan is right for me?" Three plans, 3 to 12 months, and no clear answer.</div>
+          <div class="ex"><b>EXHIBIT A-2</b>Long clinical assessments to get through before anything happens.</div>
+          <div class="ex"><b>EXHIBIT A-3</b>Many services, over many months. Easy to start, easy to drop.</div>
+        </div>
+        <p class="why"><b>Why it mattered:</b> the clinical side was solid, but if people couldn't get through the start, or didn't know which plan to buy, none of it would reach them.</p>
+      </div>
+      <div class="panel">
+        <div class="label">WITNESS TESTIMONY · RESEARCH</div>
+        <h3>What stops people from starting care, or staying with it.</h3>
+        <p class="lead">I went through the clinical documents, questionnaires, scoring methods and plan benefits, then looked at the human side of it.</p>
+        <div class="exhibits">
+          <div class="quote">"I don't have a body composition report. Do I even qualify?"<small>Witness: cognitive overload</small></div>
+          <div class="quote">"Just tell me which plan to pick."<small>Witness: decision fatigue</small></div>
+          <div class="quote">"I don't want to see a number that makes me feel bad."<small>Witness: health anxiety, weight stigma</small></div>
+        </div>
+        <p class="why"><b>What I took from this:</b> break the journey into smaller modules, recommend a plan instead of making people compare, use kind language and risk zones instead of raw numbers, and keep daily tasks and progress visible so people stay.</p>
+      </div>
+      <div class="panel">
+        <div class="label">CROSS-EXAMINATION · THE TRADE-OFFS</div>
+        <h3>How much do we need to know before someone buys a plan?</h3>
+        <div class="objections">
+          <div class="obj"><span class="q">Ask everything upfront?</span><span class="arrow">OBJECTION →</span><span class="a">Most people don't have lab reports yet.</span></div>
+          <div class="obj"><span class="q">Skip the assessment?</span><span class="arrow">OBJECTION →</span><span class="a">Then nobody knows which plan to buy.</span></div>
+          <div class="obj"><span class="q">Split it in two.</span><span class="arrow">SUSTAINED ✓</span><span class="a">Six questions first, full evaluation after purchase.</span></div>
+          <div class="obj"><span class="q">Show raw scores?</span><span class="arrow">OBJECTION →</span><span class="a">Risk zones and kind language instead.</span></div>
+        </div>
+        <p class="why"><b>The ruling:</b> asking for everything upfront meant body composition readings and lab reports most people don't have. Skipping it left them unsure which plan to buy. Splitting the assessment kept the effort low at the start without removing anything clinically important.</p>
+      </div>
+      <div class="panel">
+        <div class="label">CLOSING ARGUMENT · THE DESIGN</div>
+        <div class="final">
+          <img src="assets/work/oha.webp" alt="OHA Trends screens">
+          <div>
+            <h3>Six questions to a recommended plan.</h3>
+            <p class="lead" style="margin:8px 0 14px;font-size:15px">People find the programme through the Trends banner on the OHA dashboard, answer six questions, see their risk zone, and get a recommended plan. The full evaluation happens after they've joined.</p>
+            <ul>
+              <li>A short assessment before purchase, nothing clinically important removed</li>
+              <li>A recommended plan right on the risk result</li>
+              <li>Five smaller modules, each with its own progress</li>
+              <li>Daily tasks and sessions together in one Overview tab</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ruling">
+          <button class="gavel" id="gavel" aria-label="Bang the gavel">
+            <svg viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><rect x="22" y="30" width="44" height="22" rx="6" fill="#7a4a2a"/><rect x="18" y="33" width="6" height="16" rx="2" fill="#c9a25f"/><rect x="64" y="33" width="6" height="16" rx="2" fill="#c9a25f"/><rect x="41" y="50" width="7" height="44" rx="3" fill="#5c361d"/></g><rect x="20" y="86" width="60" height="9" rx="4" fill="#5c361d"/></svg>
+          </button>
+          <span class="hint">You're the judge. Bang the gavel ↖</span>
+        </div>
+        <div class="verdict" id="verdict">
+          <div class="v">THE COURT RULES</div>
+          <h4>Case closed. Design approved.</h4>
+          <p>Less effort to start, a clear plan for every risk level, and a framework OHA can reuse for diabetes, PCOS and gut health next.</p>
+          <a href="case-oha.html">Read the full case file →</a>
+        </div>
+      </div>
+      <div class="next"><button id="nextBtn">Next →</button></div>
+    </div>
+  </section>
+  <p class="note">This is a preview. Nothing on your homepage has changed yet.</p>
+</div>
+<script>
+var court=document.getElementById('court'),panels=[].slice.call(document.querySelectorAll('.panel')),tabs=[].slice.call(document.querySelectorAll('.steps button')),nextBtn=document.getElementById('nextBtn'),cur=0;
+document.querySelector('[data-case="oha"]').addEventListener('click',function(){court.classList.add('on');court.scrollIntoView({behavior:'smooth'});});
+function go(i){cur=i;panels.forEach(function(p,j){p.classList.toggle('on',j===i)});tabs.forEach(function(t,j){t.classList.toggle('on',j===i)});nextBtn.parentNode.style.display=i===panels.length-1?'none':'flex';}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i)})});
+nextBtn.addEventListener('click',function(){go(Math.min(cur+1,panels.length-1))});
+var g=document.getElementById('gavel');
+g.addEventListener('click',function(){g.classList.remove('hit');void g.offsetWidth;g.classList.add('hit');document.getElementById('page').classList.remove('shake');void document.body.offsetWidth;document.getElementById('page').classList.add('shake');
+  try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),v=a.createGain();o.frequency.value=110;o.type='triangle';v.gain.setValueAtTime(.5,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+.25);}catch(e){}
+  setTimeout(function(){document.getElementById('verdict').classList.add('on');var f=document.querySelector('[data-case="oha"]');f.classList.add('ruled');f.querySelector('.stamp').textContent='APPROVED';},180);});
+</script>
+</body>
+</html>
